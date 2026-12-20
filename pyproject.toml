@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-metriccanon"
+version = "0.1.0"
+description = "Offline OTLP metrics JSON conformance oracle with deterministic SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+authors = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" }
+]
+keywords = ["opentelemetry", "otlp", "metrics", "observability", "conformance", "sarif", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+baysoz-metriccanon = "baysoz_metriccanon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_metriccanon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "baysoz-metriccanon"
+name = "baysoz-otlpmetricgate"
 version = "0.1.0"
 description = "Offline OTLP metrics JSON conformance oracle with deterministic SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
 readme = "README.md"
@@ -26,15 +26,15 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-baysoz-metriccanon = "baysoz_metriccanon.cli:main"
+baysoz-otlpmetricgate = "baysoz_otlpmetricgate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon"
-Repository = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon"
-Issues = "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon/issues"
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/baysoz_metriccanon"]
+packages = ["src/baysoz_otlpmetricgate"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

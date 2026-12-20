@@ -58,8 +58,8 @@ def to_sarif(result: ScanResult) -> dict[str, Any]:
             {
                 "tool": {
                     "driver": {
-                        "name": "baysoz-metriccanon",
-                        "informationUri": "https://github.com/yazilimbaysoz-svg/baysoz-metriccanon",
+                        "name": "baysoz-otlpmetricgate",
+                        "informationUri": "https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate",
                         "version": "0.1.0",
                         "rules": rules,
                     }

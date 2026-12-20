@@ -1,10 +1,10 @@
-# Security Policy — baysoz-metriccanon
+# Security Policy — baysoz-otlpmetricgate
 
 **Baysöz Labs** (`baysozlabs@proton.me`)
 
 ## Scope
 
-`baysoz-metriccanon` is an offline CLI/library that analyzes OTLP metrics JSON payloads supplied by the user.
+`baysoz-otlpmetricgate` is an offline CLI/library that analyzes OTLP metrics JSON payloads supplied by the user.
 
 ## Security model
 

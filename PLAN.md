@@ -1,4 +1,4 @@
-# Plan — baysoz-metriccanon
+# Plan — baysoz-otlpmetricgate
 
 **Baysöz Labs** (`baysozlabs@proton.me`)
 

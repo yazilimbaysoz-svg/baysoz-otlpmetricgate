@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `baysoz-metriccanon` are documented in this file.
+All notable changes to `baysoz-otlpmetricgate` are documented in this file.
 
 This project follows Semantic Versioning.
 
@@ -17,4 +17,4 @@ This project follows Semantic Versioning.
 - Documentation: market research, architecture, security policy, plan, README.
 - GitHub Actions CI with pytest, ruff, and semgrep.
 
-[0.1.0]: https://github.com/yazilimbaysoz-svg/baysoz-metriccanon/releases/tag/v0.1.0
+[0.1.0]: https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate/releases/tag/v0.1.0

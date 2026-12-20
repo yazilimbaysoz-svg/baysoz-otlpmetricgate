@@ -1,4 +1,4 @@
-"""baysoz-metriccanon: Offline OTLP metrics JSON conformance oracle.
+"""baysoz-otlpmetricgate: Offline OTLP metrics JSON conformance oracle.
 
 Built by Baysöz Labs <baysozlabs@proton.me>.
 """

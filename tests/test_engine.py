@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 
-from baysoz_metriccanon.engine import scan_payload
+from baysoz_otlpmetricgate.engine import scan_payload
 
 
 def _ids(result):

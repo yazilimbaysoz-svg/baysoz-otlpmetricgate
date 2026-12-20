@@ -1,4 +1,4 @@
-# Market Research — baysoz-metriccanon
+# Market Research — baysoz-otlpmetricgate
 
 **Author:** Baysöz Labs (`baysozlabs@proton.me`)  
 **Date:** 2026-12-20  
@@ -60,7 +60,7 @@ A metrics payload conformance gate is a production control point:
 
 ## Differentiation
 
-| Existing | Limitation | baysoz-metriccanon |
+| Existing | Limitation | baysoz-otlpmetricgate |
 |---|---|---|
 | OTel Collector runtime validation | Requires collector/runtime; not a portable file gate; limited semantic checks | Offline, single-file CLI, CI exit codes, SARIF |
 | Backend ingestion errors | After-the-fact, vendor-specific, slow feedback | Pre-ingest, deterministic, local |

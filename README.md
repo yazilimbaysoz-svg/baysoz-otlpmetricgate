@@ -1,18 +1,18 @@
-# baysoz-metriccanon
+# baysoz-otlpmetricgate
 
-[![CI](https://github.com/yazilimbaysoz-svg/baysoz-metriccanon/actions/workflows/ci.yml/badge.svg)](https://github.com/yazilimbaysoz-svg/baysoz-metriccanon/actions/workflows/ci.yml)
+[![CI](https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate/actions/workflows/ci.yml/badge.svg)](https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.13%2B-blue.svg)](pyproject.toml)
 
 Offline **OTLP metrics JSON** conformance oracle with deterministic text, JSON, and SARIF 2.1.0 CI gates.
 
-Built by **Baysöz Labs** (`baysozlabs@proton.me`) — https://github.com/yazilimbaysoz-svg/baysoz-metriccanon
+Built by **Baysöz Labs** (`baysozlabs@proton.me`) — https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate
 
 ## Why this exists
 
 OpenTelemetry metrics pipelines fail in ways that are expensive and silent: monotonic cumulative sums reset without a new start time, histogram bucket counts disagree with totals, duplicate metric identities collide across scopes, temporality flips between delta and cumulative, and high-cardinality attributes leak into metric labels. Most of these errors only surface after ingestion, when dashboards drift or backends reject data.
 
-`baysoz-metriccanon` gives teams a local, offline, zero-dependency gate that checks OTLP JSON metrics payloads before they ship to a collector or backend. It is designed for CI, SDK contract tests, exporter fixtures, and observability platform review workflows.
+`baysoz-otlpmetricgate` gives teams a local, offline, zero-dependency gate that checks OTLP JSON metrics payloads before they ship to a collector or backend. It is designed for CI, SDK contract tests, exporter fixtures, and observability platform review workflows.
 
 ## Features
 
@@ -29,36 +29,36 @@ uv venv
 uv pip install -e .
 ```
 
-Or run directly from source with `uv run baysoz-metriccanon ...`.
+Or run directly from source with `uv run baysoz-otlpmetricgate ...`.
 
 ## Usage
 
 ```bash
 # Scan a payload file (text report)
-uv run baysoz-metriccanon scan metrics.json
+uv run baysoz-otlpmetricgate scan metrics.json
 
 # Emit machine-readable JSON
-uv run baysoz-metriccanon scan metrics.json --format json
+uv run baysoz-otlpmetricgate scan metrics.json --format json
 
 # Emit SARIF for CI/code scanning ingestion
-uv run baysoz-metriccanon scan metrics.json --format sarif -o metriccanon.sarif
+uv run baysoz-otlpmetricgate scan metrics.json --format sarif -o metriccanon.sarif
 
 # Control gate severity
-uv run baysoz-metriccanon scan metrics.json --fail-on warning
+uv run baysoz-otlpmetricgate scan metrics.json --fail-on warning
 
 # List rules
-uv run baysoz-metriccanon rules
+uv run baysoz-otlpmetricgate rules
 ```
 
 ## Real CLI output
 
 ```text
-$ uv run baysoz-metriccanon --version
-baysoz-metriccanon 0.1.0 — Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-metriccanon
+$ uv run baysoz-otlpmetricgate --version
+baysoz-otlpmetricgate 0.1.0 — Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate
 
-$ uv run baysoz-metriccanon rules --format text
-baysoz-metriccanon rules
-Powered by Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-metriccanon
+$ uv run baysoz-otlpmetricgate rules --format text
+baysoz-otlpmetricgate rules
+Powered by Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate
 
 MC001 [error] Payload must be a JSON object with resourceMetrics array
 MC002 [error] resourceMetrics entry must contain a resource object
@@ -79,12 +79,12 @@ MC016 [error] Data point value must be finite (no NaN/Inf)
 MC017 [warning] Data point attributes should not use empty or non-string keys
 MC018 [error] Conflicting temporality for same metric identity across resources/scopes
 MC019 [error] Gauge data points must not declare aggregationTemporality
-MC020 [warning] Metric description/unit should be present for maintainability
+MC020 [warning] Metric description or unit should be present
 MC021 [error] ExponentialHistogram scale/count/bucket consistency is invalid
 MC022 [warning] High-cardinality attribute key detected on metric data point
 
-$ uv run baysoz-metriccanon scan bad-metrics.json --format text
-baysoz-metriccanon scan report
+$ uv run baysoz-otlpmetricgate scan bad-metrics.json --format text
+baysoz-otlpmetricgate scan report
 Source: bad-metrics.json
 Status: FAIL
 Findings: 2 (error=2, warning=0, note=0)
@@ -94,7 +94,7 @@ Findings: 2 (error=2, warning=0, note=0)
 [ERROR] MC011 $.resourceMetrics[0].scopeMetrics[0].metrics[0].sum.dataPoints[1] - cumulative monotonic sum decreased for same series
   evidence: {"current":-1.0,"name":"http.server.requests","previous":10.0}
 
-Powered by Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-metriccanon
+Powered by Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate
 ```
 
 ## Architecture

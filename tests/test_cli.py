@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from baysoz_metriccanon.cli import main
+from baysoz_otlpmetricgate.cli import main
 
 
 def _write(path: Path, payload: dict) -> str:
@@ -73,7 +73,7 @@ def test_cli_scan_sarif_output(tmp_path: Path, capsys):
     data = json.loads(out)
     assert code == 1
     assert data["version"] == "2.1.0"
-    assert data["runs"][0]["tool"]["driver"]["name"] == "baysoz-metriccanon"
+    assert data["runs"][0]["tool"]["driver"]["name"] == "baysoz-otlpmetricgate"
     assert data["runs"][0]["results"]
 
 

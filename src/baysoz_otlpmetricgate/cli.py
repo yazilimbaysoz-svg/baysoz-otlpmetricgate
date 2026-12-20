@@ -11,12 +11,12 @@ from .engine import scan_file, scan_payload
 from .model import RULES
 from .sarif import to_sarif
 
-BANNER = "Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-metriccanon"
+BANNER = "Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-otlpmetricgate"
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="baysoz-metriccanon",
+        prog="baysoz-otlpmetricgate",
         description=(
             "Offline OTLP metrics JSON conformance oracle with deterministic SARIF CI gates. "
             "Built by Baysöz Labs <baysozlabs@proton.me>."
@@ -26,7 +26,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="version",
-        version=f"baysoz-metriccanon {__version__} — {BANNER}",
+        version=f"baysoz-otlpmetricgate {__version__} — {BANNER}",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -81,7 +81,7 @@ def _emit(text: str, output: str | None) -> None:
 
 def _render_text(result_dict: dict[str, Any], source: str) -> str:
     lines: list[str] = []
-    lines.append("baysoz-metriccanon scan report")
+    lines.append("baysoz-otlpmetricgate scan report")
     lines.append(f"Source: {source}")
     lines.append(f"Status: {'PASS' if result_dict['ok'] else 'FAIL'}")
     counts = result_dict["counts"]
@@ -95,7 +95,7 @@ def _render_text(result_dict: dict[str, Any], source: str) -> str:
         if f.get("evidence"):
             lines.append(f"  evidence: {json.dumps(f['evidence'], sort_keys=True)}")
     if not result_dict["findings"]:
-        lines.append("No findings. Payload conforms to baysoz-metriccanon checks.")
+        lines.append("No findings. Payload conforms to baysoz-otlpmetricgate checks.")
     lines.append("")
     lines.append(f"Powered by {BANNER}")
     return "\n".join(lines)
@@ -180,7 +180,7 @@ def _cmd_rules(args: argparse.Namespace) -> int:
     if args.format == "json":
         _emit(json.dumps({"rules": rows, "powered_by": BANNER}, indent=2) + "\n", None)
     else:
-        lines = ["baysoz-metriccanon rules", f"Powered by {BANNER}", ""]
+        lines = ["baysoz-otlpmetricgate rules", f"Powered by {BANNER}", ""]
         for r in rows:
             lines.append(f"{r['rule_id']} [{r['severity']}] {r['description']}")
         _emit("\n".join(lines) + "\n", None)

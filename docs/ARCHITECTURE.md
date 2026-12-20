@@ -1,10 +1,10 @@
-# Architecture — baysoz-metriccanon
+# Architecture — baysoz-otlpmetricgate
 
 **Baysöz Labs** (`baysozlabs@proton.me`)
 
 ## Overview
 
-`baysoz-metriccanon` is a small, deterministic offline analyzer for OTLP metrics JSON payloads. It is structured as a pure library plus a thin CLI.
+`baysoz-otlpmetricgate` is a small, deterministic offline analyzer for OTLP metrics JSON payloads. It is structured as a pure library plus a thin CLI.
 
 ## Components
 
